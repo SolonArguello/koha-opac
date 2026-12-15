@@ -1,0 +1,20 @@
+<!-- Todo el JavaScript del diseño (js/*.js juntado por instalar.sh), cargado aquí, al inicio del
+     <body>, para que transforme la página mientras el navegador la lee y nada "salte" al pintarla.
+     ?v= cambia con el contenido para que el navegador no use una versión vieja en caché. -->
+<script src="{{JS_OPAC}}" data-una-sede="{{UNA_SEDE}}"></script>
+<div class="cabecera-marca">
+  <!-- Los marcadores {{LOGO_...}} los reemplaza aplicar-en-koha.pl por la ruta de cada logo.
+       Una sola franja con los logos en orden jerárquico: federal → estatal → biblioteca → Tec. -->
+  <div class="cabecera-marca__logos">
+    <img class="logo logo--cultura" src="{{LOGO_CULTURA_FEDERAL}}" width="960" height="250" alt="Gobierno de México · Secretaría de Cultura">
+    <span class="cabecera-marca__separador" aria-hidden="true"></span>
+    <img class="logo logo--cecan" src="{{LOGO_NAYARIT}}" width="700" height="120" alt="Gobierno de Nayarit · Consejo Estatal para la Cultura y las Artes de Nayarit">
+    <span class="cabecera-marca__separador" aria-hidden="true"></span>
+    <a class="logo-enlace" href="/cgi-bin/koha/opac-main.pl">
+      <img class="logo logo--solon" src="{{LOGO_SOLON_GRIS}}" width="480" height="190" alt="Solón Argüello · Biblioteca Pública Central Estatal — Inicio">
+    </a>
+    <span class="cabecera-marca__separador" aria-hidden="true"></span>
+    <img class="logo logo--tec" src="{{LOGO_ITTEPIC}}" width="135" height="135" alt="Instituto Tecnológico de Tepic">
+  </div>
+  <div class="cabecera-marca__franja" aria-hidden="true"></div>
+</div>

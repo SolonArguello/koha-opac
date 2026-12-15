@@ -1,0 +1,110 @@
+:root {
+  --texto: #1b1f23;        /* sobre --fondo: 16.1:1 */
+  --fondo: #ffffff;
+  --primario: #2b4560;     /* azul de marca oscurecido; blanco sobre primario: ~10:1 */
+  --primario-oscuro: #1d3144;
+  --superficie: #eef2f6;   /* texto sobre superficie: 14.6:1 */
+  --aviso-fondo: #fff4d6;  /* texto sobre aviso: 14.2:1 */
+  --aviso-borde: #8a5a00;
+  --enlace: #0b5cad;       /* sobre blanco: 6.6:1 */
+  --foco: #b45f00;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+a { color: var(--enlace); }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.contenedor { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+
+.saltar {
+  position: absolute; left: -999px; top: 0;
+  background: var(--fondo); color: var(--texto); padding: .5rem 1rem;
+}
+.saltar:focus { left: 0; z-index: 10; }
+
+/* Cabecera */
+.cabecera { background: var(--primario); color: #fff; }
+.cabecera__interior {
+  display: flex; flex-direction: column; gap: .5rem;
+  padding-top: .75rem; padding-bottom: .75rem;
+}
+/* Nivel 1: institución (Gobierno de Nayarit · CECAN) */
+.institucional { background: #fff; border-bottom: 1px solid #d5dde5; padding: .5rem 0; }
+.institucional img { display: block; height: 2.5rem; width: auto; max-width: 100%; }
+
+/* Nivel 2: biblioteca (Solón Argüello) */
+.marca { display: inline-block; }
+.marca img { display: block; height: 3rem; width: auto; }
+.menu { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.menu a { color: #fff; }
+
+/* Bienvenida + búsqueda */
+.bienvenida { background: var(--superficie); padding: 2rem 0; }
+.bienvenida h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .5rem; }
+.bienvenida__texto { margin: 0 0 1.5rem; max-width: 40rem; }
+
+.busqueda__etiqueta { display: block; font-weight: 600; margin-bottom: .5rem; }
+.busqueda__fila { display: flex; flex-direction: column; gap: .5rem; }
+.busqueda input {
+  width: 100%; font: inherit; padding: .75rem 1rem;
+  color: var(--texto); background: #fff;
+  border: 2px solid #5b6770; border-radius: .375rem;   /* borde 5.9:1 */
+}
+.busqueda button {
+  font: inherit; font-weight: 600; padding: .75rem 1.5rem;
+  color: #fff; background: var(--primario);
+  border: 0; border-radius: .375rem; cursor: pointer;
+}
+.busqueda button:hover { background: var(--primario-oscuro); }
+
+/* Avisos */
+.avisos { padding-top: 2rem; padding-bottom: 2rem; }
+.avisos h2 { font-size: 1.5rem; margin: 0 0 1rem; }
+.avisos__lista { display: grid; gap: 1rem; grid-template-columns: 1fr; list-style: none; margin: 0; padding: 0; }
+.aviso {
+  background: var(--superficie); border-left: 4px solid var(--primario);
+  border-radius: .25rem; padding: 1rem;
+}
+.aviso--importante { background: var(--aviso-fondo); border-left-color: var(--aviso-borde); }
+.aviso h3 { font-size: 1.125rem; margin: 0 0 .25rem; }
+.aviso p { margin: 0; }
+
+/* Pie */
+.pie { background: var(--primario-oscuro); color: #fff; padding: 1.5rem 0; }
+.pie p { margin: 0; }
+.pie__interior { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+.pie__solon { height: 2.75rem; width: auto; }
+.pie__gob { height: 2rem; width: auto; max-width: 100%; }
+
+/* Tablet ≥ 768px */
+@media (min-width: 48em) {
+  .institucional img { height: 3rem; }
+  .marca img { height: 3.5rem; }
+  .pie__interior { flex-direction: row; justify-content: space-between; align-items: center; }
+  .cabecera__interior { flex-direction: row; justify-content: space-between; align-items: center; }
+  .busqueda__fila { flex-direction: row; }
+  .busqueda button { flex: none; }
+  .avisos__lista { grid-template-columns: repeat(2, 1fr); }
+  .bienvenida h1 { font-size: 2.25rem; }
+}
+
+/* Escritorio ≥ 1200px */
+@media (min-width: 75em) {
+  .contenedor { padding-left: 2rem; padding-right: 2rem; }
+  .bienvenida { padding: 3.5rem 0; }
+  .bienvenida h1 { font-size: 2.75rem; }
+  .avisos__lista { grid-template-columns: repeat(3, 1fr); }
+}

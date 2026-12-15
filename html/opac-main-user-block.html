@@ -1,0 +1,70 @@
+<div class="inicio-opac">
+  <!-- Portada del OPAC (bloque OpacMainUserBlock).
+       El buscador vive en la cabecera de todas las páginas (js/opac-cabecera.js), como en las
+       tiendas y bibliotecas en línea: aquí no se repite (Ley de Hick). Tras una introducción corta,
+       lo primero son las novedades del acervo, como en las bibliotecas públicas de referencia. -->
+
+  <section class="portada" aria-labelledby="portada-titulo">
+    <div>
+      <h1 id="portada-titulo">Catálogo de la biblioteca</h1>
+      <p class="portada__texto">Biblioteca Pública Central Estatal de Nayarit · Consulta del acervo, disponibilidad de ejemplares, préstamos y reservas.</p>
+    </div>
+    <p class="portada__horario"><i class="fa fa-clock" aria-hidden="true"></i>
+      Lun a vie <strong>8:00–20:00</strong> · Sáb <strong>9:00–14:00</strong> · Dom <strong>cerrado</strong></p>
+  </section>
+
+  <section class="bloque" aria-labelledby="novedades-titulo">
+    <h2 id="novedades-titulo" class="titulo-seccion">Novedades en el acervo</h2>
+    <!-- Lo llena js/opac-novedades.js con el reporte público "Novedades OPAC" -->
+    <ul id="novedades-lista" class="novedades__lista" data-reporte="{{REPORTE_NOVEDADES}}" aria-live="polite">
+      <!-- Tarjetas de carga del mismo tamaño que las reales: la página no "salta" al llegar los datos -->
+      <li class="novedad--esqueleto" aria-hidden="true"></li>
+      <li class="novedad--esqueleto" aria-hidden="true"></li>
+      <li class="novedad--esqueleto" aria-hidden="true"></li>
+      <li class="novedad--esqueleto" aria-hidden="true"></li>
+      <li class="novedad--esqueleto" aria-hidden="true"></li>
+      <li class="novedad--esqueleto" aria-hidden="true"></li>
+      <li class="visualmente-oculto">Cargando novedades…</li>
+    </ul>
+  </section>
+
+  <section class="bloque" aria-labelledby="servicios-titulo">
+    <h2 id="servicios-titulo" class="titulo-seccion">Servicios</h2>
+    <ul class="servicios__lista">
+      <li class="servicio">
+        <span class="servicio__icono" aria-hidden="true"><i class="fa fa-book"></i></span>
+        <div><h3>Préstamo a domicilio</h3><p>Con la credencial de la biblioteca, los libros se pueden llevar a casa.</p></div>
+      </li>
+      <li class="servicio">
+        <span class="servicio__icono" aria-hidden="true"><i class="fa fa-newspaper"></i></span>
+        <div><h3>Consulta y hemeroteca</h3><p>Obras de referencia, periódicos y revistas en sala.</p></div>
+      </li>
+      <li class="servicio">
+        <span class="servicio__icono" aria-hidden="true"><i class="fa fa-users"></i></span>
+        <div><h3>Actividades culturales</h3><p>Talleres, círculos de lectura y presentaciones.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="bloque" aria-labelledby="accesos-titulo">
+    <h2 id="accesos-titulo" class="titulo-seccion">Accesos rápidos</h2>
+    <ul class="accesos__lista">
+      <li><a class="acceso" href="/cgi-bin/koha/opac-user.pl">
+        <span class="acceso__icono" aria-hidden="true"><i class="fa fa-user"></i></span>
+        <span><span class="acceso__titulo">Cuenta</span><span class="acceso__texto">Préstamos, renovaciones y reservas</span></span>
+      </a></li>
+      <li><a class="acceso" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=1">
+        <span class="acceso__icono" aria-hidden="true"><i class="fa fa-list"></i></span>
+        <span><span class="acceso__titulo">Listas de lectura</span><span class="acceso__texto">Selecciones de la biblioteca</span></span>
+      </a></li>
+      <li><a class="acceso" href="/cgi-bin/koha/opac-authorities-home.pl">
+        <span class="acceso__icono" aria-hidden="true"><i class="fa fa-pen-nib"></i></span>
+        <span><span class="acceso__titulo">Autores y temas</span><span class="acceso__texto">Búsqueda de autoridad</span></span>
+      </a></li>
+      <li><a class="acceso" href="/cgi-bin/koha/opac-library.pl">
+        <span class="acceso__icono" aria-hidden="true"><i class="fa fa-location-dot"></i></span>
+        <span><span class="acceso__titulo">La biblioteca</span><span class="acceso__texto">Ubicación y contacto</span></span>
+      </a></li>
+    </ul>
+  </section>
+</div>

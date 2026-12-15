@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solón Argüello · Biblioteca Pública Central Estatal</title>
+  <link rel="stylesheet" href="../css/inicio.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="institucional">
+    <div class="contenedor">
+      <img src="../marca/nayarit-cecan.png" width="1600" height="274" alt="Gobierno de Nayarit · Consejo Estatal para la Cultura y las Artes de Nayarit">
+    </div>
+  </div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+      <a class="marca" href="index.html">
+        <img src="../marca/solon-horizontal-blanco.png" width="1518" height="600" alt="Solón Argüello · Biblioteca Pública Central Estatal">
+      </a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="http://localhost:8081/cgi-bin/koha/opac-search.pl">Catálogo</a></li>
+          <li><a href="http://localhost:8081/cgi-bin/koha/opac-user.pl">Mi cuenta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="bienvenida" aria-labelledby="titulo-bienvenida">
+      <div class="contenedor">
+        <h1 id="titulo-bienvenida">Bienvenido a la Biblioteca Solón Argüello</h1>
+        <p class="bienvenida__texto">Busca libros, revistas y recursos, consulta tu cuenta y entérate de las novedades.</p>
+
+        <form class="busqueda" role="search" action="http://localhost:8081/cgi-bin/koha/opac-search.pl" method="get">
+          <label for="q" class="busqueda__etiqueta">¿Qué estás buscando?</label>
+          <div class="busqueda__fila">
+            <input id="q" name="q" type="search" placeholder="Título, autor o tema" autocomplete="off" required>
+            <button type="submit">Buscar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="contenedor avisos" aria-labelledby="titulo-avisos">
+      <h2 id="titulo-avisos">Avisos</h2>
+      <ul class="avisos__lista">
+        <li class="aviso">
+          <h3>Horario de atención</h3>
+          <p>Lunes a viernes de 8:00 a 20:00 h. Sábados de 9:00 a 14:00 h.</p>
+        </li>
+        <li class="aviso">
+          <h3>Renovaciones en línea</h3>
+          <p>Renueva tus préstamos desde <a href="http://localhost:8081/cgi-bin/koha/opac-user.pl">Mi cuenta</a> sin acudir a la biblioteca.</p>
+        </li>
+        <li class="aviso aviso--importante">
+          <h3>Cierre por inventario</h3>
+          <p>La biblioteca permanecerá cerrada el último viernes del mes.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+      <img class="pie__solon" src="../marca/solon-horizontal-blanco.png" width="1518" height="600" alt="Solón Argüello · Biblioteca Pública Central Estatal">
+      <p>Catálogo en línea</p>
+      <img class="pie__gob" src="../marca/nayarit-cecan-letras-blancas.png" width="1600" height="274" alt="Gobierno de Nayarit · Consejo Estatal para la Cultura y las Artes de Nayarit">
+    </div>
+  </footer>
+</body>
+</html>

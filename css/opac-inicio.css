@@ -1,0 +1,724 @@
+/* OPAC Solón Argüello · Biblioteca Pública Central Estatal (Tepic, Nayarit).
+   Se carga desde la preferencia OPACUserCSS.
+   Paleta: Gobierno de Nayarit (guinda, gris y arena tomados del logo institucional;
+   verde, amarillo y rojo del escudo, solo como acento decorativo).
+   Tipografía: Noto Sans (familia del manual de Solón Argüello), servida desde /solon/fuentes/.
+
+   Criterios de diseño (leyes de UX):
+   - Escala de espaciado de 8 px y escala tipográfica corta: ritmo constante, sin saltos amplios.
+   - Proximidad y región común: lo relacionado va junto y dentro del mismo contenedor.
+   - Ley de Fitts: el buscador y sus botones son los objetivos más grandes (mín. 44 px de alto).
+   - Efecto Von Restorff: el guinda sólido se reserva para la acción principal (Buscar / Ingresar).
+   - Ley de Jakob: estructura de catálogo conocida (logos, menú, buscador, contenido, pie).
+   - Affordance: lo que se puede pulsar tiene borde, flecha y estado hover; lo informativo, no. */
+
+@font-face { font-family: "NotoSansSolon"; font-style: normal; font-weight: 400; font-display: swap; src: url("/solon/fuentes/NotoSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "NotoSansSolon"; font-style: italic; font-weight: 400; font-display: swap; src: url("/solon/fuentes/NotoSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "NotoSansSolon"; font-style: normal; font-weight: 600; font-display: swap; src: url("/solon/fuentes/NotoSans-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "NotoSansSolon"; font-style: normal; font-weight: 700; font-display: swap; src: url("/solon/fuentes/NotoSans-Bold.woff2") format("woff2"); }
+/* Respaldo con las medidas de Noto Sans mientras ésta descarga (primera visita): Arial/Helvetica
+   ajustadas al ancho (+4.35 %, medido en Chrome) y a la altura de línea de Noto Sans (ascendente
+   1069, descendente 293 por 1000), para que al cambiar de fuente el texto no se reacomode (CLS). */
+@font-face {
+  font-family: "NotoSansRespaldo"; src: local("Arial"), local("Helvetica"), local("Roboto");
+  size-adjust: 104.35%; ascent-override: 102.4%; descent-override: 28.1%; line-gap-override: 0%;
+}
+
+:root {
+  --guinda: #781428;          /* blanco sobre guinda: 10.9:1 */
+  --guinda-oscuro: #561020;   /* blanco: 14.1:1 */
+  --guinda-claro: #f7eef0;    /* texto sobre él: 14.2:1 */
+  --gris: #5c585c;            /* blanco sobre gris: 7.0:1 */
+  --gris-oscuro: #3a373a;     /* blanco: 11.7:1 */
+  --gris-noche: #2a272a;      /* pie */
+  --arena: #c8b39e;           /* línea institucional (decorativa) */
+  --arena-oscuro: #6e5a45;    /* blanco sobre él: 6.5:1 */
+  --arena-claro: #f5f0ea;     /* texto sobre él: 14.3:1 */
+  --borde: #e6ddd3;
+  --texto: #222022;           /* sobre blanco: 16.2:1 */
+  --texto-suave: #5c585c;     /* sobre blanco: 7.0:1 */
+  --verde: #048040;
+  --amarillo: #f8e01c;
+  --rojo: #d82428;
+  --foco: #048040;            /* anillo de foco sobre blanco: 5.0:1 */
+
+  /* Escala de espaciado (múltiplos de 4/8 px) */
+  --e1: .25rem; --e2: .5rem; --e3: .75rem; --e4: 1rem; --e5: 1.5rem; --e6: 2rem;
+  --radio: .375rem;
+  --radio-grande: .625rem;
+  --sombra: 0 1px 2px rgba(42, 39, 42, .06), 0 2px 8px rgba(42, 39, 42, .05);
+
+  /* Variables de Bootstrap 5 que usa Koha */
+  --bs-body-font-family: "NotoSansSolon", "NotoSansRespaldo", "Noto Sans", system-ui, sans-serif;
+  --bs-body-color: var(--texto);
+  --bs-heading-color: var(--guinda-oscuro);
+  --bs-link-color: var(--guinda);
+  --bs-link-color-rgb: 120, 20, 40;
+  --bs-link-hover-color: var(--guinda-oscuro);
+  --bs-link-hover-color-rgb: 86, 16, 32;
+  --bs-primary: var(--guinda);
+  --bs-primary-rgb: 120, 20, 40;
+}
+
+/* ---------- Base ---------- */
+html body, .fonts-loaded body, .fonts-loaded button, .fonts-loaded input,
+.fonts-loaded select, .fonts-loaded textarea, .fonts-loaded optgroup, .fonts-loaded option,
+body button, body input, body select, body textarea {
+  font-family: "NotoSansSolon", "NotoSansRespaldo", "Noto Sans", system-ui, sans-serif;
+}
+body { color: var(--texto); background: #faf8f6; }
+h1, h2, h3, h4, h5, h6 { color: var(--guinda-oscuro); font-weight: 700; }
+a { color: var(--guinda); }
+a:hover { color: var(--guinda-oscuro); }
+a[href^="tel:"] { white-space: nowrap; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--foco); outline-offset: 2px; box-shadow: none;
+}
+.visualmente-oculto {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.antetitulo {
+  margin: 0 0 var(--e1); font-size: .75rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--guinda);
+}
+.antetitulo--claro { color: var(--arena); }
+
+/* ---------- Cabecera de marca (bloque opacheader) ---------- */
+#header-region { display: flex; flex-direction: column; background: #fff; }
+#header-region > :has(.cabecera-marca) { order: -1; padding: 0; max-width: none; }
+#header-region > :has(.cabecera-marca) .row { margin: 0; }
+#header-region > :has(.cabecera-marca) .col { padding: 0; }
+#header-region #logo { display: none; }
+
+/* Los cuatro logos en una sola fila, mismo eje vertical, orden jerárquico de izquierda a derecha.
+   Cada logo tiene una altura propia para que el peso visual sea parejo (no la misma altura literal:
+   el escudo del Tec es circular y el de Nayarit muy alargado). */
+.cabecera-marca__logos {
+  /* --sep: espacio a cada lado del separador. Entre dos logos siempre hay 2 × --sep + 1 px,
+     el mismo valor en toda la fila. */
+  --alto: 1.5rem; --sep: .875rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  column-gap: var(--sep); row-gap: var(--e2); padding: var(--e2) var(--e4); background: #fff;
+}
+.cabecera-marca__logos .logo { display: block; width: auto; max-width: 100%; height: var(--alto); }
+.cabecera-marca__logos .logo--cultura { height: calc(var(--alto) * 1.05); }
+.cabecera-marca__logos .logo--cecan   { height: calc(var(--alto) * .95); }
+.cabecera-marca__logos .logo--solon   { height: calc(var(--alto) * 1.2); }
+.cabecera-marca__logos .logo--tec     { height: calc(var(--alto) * 1.3); }
+.cabecera-marca__separador { width: 1px; height: calc(var(--alto) * 1.1); background: #d6d0ca; }
+.logo-enlace { display: block; border-radius: var(--radio); }
+.cabecera-marca__franja {
+  height: 4px;
+  background: linear-gradient(90deg, var(--verde) 0 33.33%, var(--amarillo) 33.33% 66.66%, var(--rojo) 66.66% 100%);
+}
+
+/* ---------- Barra de navegación de Koha ---------- */
+#header-region .navbar {
+  --bs-navbar-color: #fff; --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff; --bs-navbar-brand-color: #fff;
+  background: var(--guinda); padding: var(--e1) var(--e4); font-size: .875rem;
+}
+#header-region .navbar .nav-link,
+#header-region .navbar .navbar-text,
+#header-region .navbar .userlabel { color: #fff; }
+#header-region .navbar .nav-link { padding-top: var(--e2); padding-bottom: var(--e2); }
+#header-region .navbar .nav-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+#header-region .navbar .nav-link:focus-visible { outline-color: #fff; }
+#header-region .navbar .divider-vertical { border-color: rgba(255, 255, 255, .35); }
+#header-region .navbar .fa-icon-black, #header-region .navbar .fa-icon-header { color: var(--arena); }
+#header-region .navbar .dropdown-menu { font-size: .875rem; border-color: var(--borde); box-shadow: var(--sombra); }
+#header-region .navbar .dropdown-item:hover,
+#header-region .navbar .dropdown-item:focus { background: var(--guinda-claro); color: var(--guinda-oscuro); }
+#basketcount span { background: #fff; color: var(--guinda); font-family: inherit; }
+
+/* ---------- Buscador superior (páginas interiores) ---------- */
+#opac-main-search {
+  background: var(--arena-claro); border-bottom: 1px solid var(--borde);
+  margin: 0; padding: var(--e3) var(--e4);
+}
+#opac-main-search label { color: var(--gris-oscuro); }
+#opac-main-search .form-control, #opac-main-search .form-select {
+  border: 1px solid #8a8488; border-radius: var(--radio); min-height: 2.75rem;
+}
+#opac-main-search .btn { min-height: 2.75rem; min-width: 2.75rem; }
+.form-control::placeholder { text-align: left; font-style: normal; color: var(--texto-suave); }
+#moresearches { font-size: .875rem; margin: var(--e2) 0 0; padding: 0 var(--e4); }
+#moresearches a { font-weight: 600; }
+#breadcrumbs, .breadcrumbs { font-size: .875rem; margin-bottom: var(--e2); }
+.maincontent, .main { margin-top: var(--e3); }
+/* En la portada el buscador grande lo sustituye */
+#opac-main #breadcrumbs { display: none; }
+/* Con la cabecera nueva, "Mi cuenta" está arriba a la derecha: no se repite el formulario en la portada */
+.cabecera-lista #opac-main #login { display: none; }
+
+/* ---------- Barra principal: búsqueda + cuenta + carrito (la arma js/opac-cabecera.js) ---------- */
+.cabecera-lista #header-region > .navbar { display: none; }
+
+/* Antes de que el script arme la barra (clase cabecera-js puesta por el bloque de cabecera, sin
+   cabecera-lista todavía): el buscador de Koha se dibuja YA con el aspecto y la altura de la barra
+   final, así al moverlo nada cambia de tamaño y el contenido no salta (CLS). */
+.cabecera-js:not(.cabecera-lista) #header-region > .navbar { display: none; }
+.cabecera-js:not(.cabecera-lista) .container-fluid:has(#opac-main-search),
+.cabecera-js:not(.cabecera-lista) .container-fluid:has(> .row > #moresearches) {
+  max-width: none; margin: 0; background: var(--guinda);
+  /* En celular la fila de "Mi cuenta / Carrito" va arriba del buscador: se reserva su alto */
+  padding: calc(var(--e3) + 3.375rem + var(--e2)) var(--e4) var(--e2);
+}
+.cabecera-js:not(.cabecera-lista) .container-fluid:has(#opac-main-search) > .row,
+.cabecera-js:not(.cabecera-lista) .container-fluid:has(> .row > #moresearches) > .row { margin: 0; }
+.cabecera-js:not(.cabecera-lista) .container-fluid:has(#opac-main-search) .col { padding: 0; }
+.cabecera-js:not(.cabecera-lista) #moresearches {
+  display: flex; flex-wrap: wrap; gap: 0 var(--e3); margin: var(--e1) 0 0; padding: 0; font-size: .8125rem;
+}
+.cabecera-js:not(.cabecera-lista) #moresearches a {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: .375rem .25rem;
+  color: #f3ecec; font-weight: 600; text-decoration: none;
+}
+.cabecera-js:not(.cabecera-lista) #moresearches li:has(a[href*="opac-tags.pl"]),
+.cabecera-js:not(.cabecera-lista) #moresearches li:has(a[href*="opac-library.pl"]) { display: none; }
+@media (min-width: 48em) {
+  .cabecera-js:not(.cabecera-lista) .container-fluid:has(#opac-main-search),
+  .cabecera-js:not(.cabecera-lista) .container-fluid:has(> .row > #moresearches) { padding: var(--e3) var(--e6) var(--e2); }
+  .cabecera-js:not(.cabecera-lista) #opac-main-search { max-width: 52rem; }
+}
+.barra-principal {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--e2) var(--e4);
+  background: var(--guinda); padding: var(--e3) var(--e4) var(--e2);
+}
+.barra-principal__busqueda { flex: 1 1 100%; min-width: 0; order: 2; }
+.barra-principal__usuario { order: 1; margin-left: auto; display: flex; align-items: center; gap: var(--e1); position: relative; }
+.cabecera-js #opac-main-search { background: transparent; border: 0; padding: 0; margin: 0; }
+.cabecera-js #searchform .row { --bs-gutter-x: 0; flex-wrap: nowrap; margin: 0; background: #fff; border-radius: var(--radio); padding: 3px; }
+.cabecera-js #searchform .row > * { padding: 0; width: auto; }
+.cabecera-js #searchform .col-sm-auto:first-child { order: 1 !important; flex: none; }
+.cabecera-js #searchform .col { order: 2 !important; flex: 1 1 auto; min-width: 0; }
+.cabecera-js #searchform .order-5 { order: 3 !important; flex: none; }
+.cabecera-js #searchform .row > :not(.col):not(.col-sm-auto):not(.order-5) { display: none; }
+.cabecera-js #masthead_search {
+  border: 0; border-right: 1px solid var(--borde); border-radius: .25rem 0 0 .25rem;
+  background-color: var(--arena-claro); font-weight: 600; font-size: .875rem; min-height: 2.75rem;
+  width: 7.5rem; max-width: 10rem;
+}
+.cabecera-js #translControl1 { border: 0; min-height: 2.75rem; font-size: 1rem; box-shadow: none; }
+.cabecera-js #searchsubmit {
+  min-height: 2.75rem; min-width: 3rem; border-radius: .25rem; font-weight: 700;
+  background: var(--guinda-oscuro); border-color: var(--guinda-oscuro);
+}
+.cabecera-js #searchsubmit:hover { background: #3d0b17; }
+.barra-principal :focus-visible { outline-color: #fff !important; }
+/* Dentro de la caja blanca del buscador el anillo blanco no se ve: guinda por dentro */
+.cabecera-js #searchform input:focus, .cabecera-js #searchform select:focus,
+.cabecera-js #searchform input:focus-visible, .cabecera-js #searchform select:focus-visible {
+  outline: 3px solid var(--foco) !important; outline-offset: -3px; box-shadow: none;
+}
+.cabecera-js #searchsubmit:focus-visible { outline: 3px solid #fff !important; outline-offset: 2px; }
+/* Botones de cuenta abiertos o enfocados: el texto sigue blanco */
+.barra-principal .nav-link.show, .barra-principal .nav-link:focus, .barra-principal .nav-link:active,
+.barra-principal .nav-link.show .fa { color: #fff !important; }
+.barra-principal__usuario .nav-link.show { background: rgba(255, 255, 255, .16); }
+/* Menús desplegables: subtítulos y opciones con contraste suficiente */
+.dropdown-menu .dropdown-header, .dropdown-menu .dropdown-item-text { color: var(--texto-suave); font-weight: 700; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; }
+.dropdown-menu .dropdown-item { color: var(--texto); }
+.dropdown-menu .dropdown-item.disabled, .dropdown-menu .disabled > .dropdown-item { color: var(--texto-suave); }
+.barra-principal__enlaces {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--e4);
+  list-style: none; margin: var(--e1) 0 0; padding: 0; font-size: .8125rem;
+}
+.barra-principal__enlaces > li { list-style: none; flex: none; }
+/* Una sola línea siempre (en celular se desliza de lado): si bajara a dos líneas según el ancho
+   del texto, el cambio de fuente en la primera visita haría saltar la página (CLS). */
+.barra-principal__enlaces, .cabecera-js:not(.cabecera-lista) #moresearches {
+  flex-wrap: nowrap !important; overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none;
+}
+.barra-principal__enlaces::-webkit-scrollbar { display: none; }
+.barra-principal__enlaces a, .barra-principal__enlaces .nav-link {
+  color: #f3ecec; padding: var(--e1) 0; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: .25rem;
+}
+.barra-principal__enlaces a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.barra-principal__enlaces .fa { color: var(--arena); }
+/* Koha esconde estas etiquetas en pantallas chicas; un ícono solo no se entiende: se muestran siempre */
+.barra-principal .listslabel, .barra-principal .search_history_label,
+.barra-principal .userlabel, .barra-principal .cartlabel { display: inline !important; }
+/* Cuenta y carrito: ícono arriba y texto abajo, como en las tiendas en línea */
+.barra-principal__usuario .navbar-nav { flex-direction: row; margin: 0; padding: 0; list-style: none; }
+.barra-principal__usuario .nav-link {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative;
+  min-width: 3.5rem; padding: var(--e1) var(--e2); color: #fff; font-size: .75rem; font-weight: 600;
+  border-radius: var(--radio); text-decoration: none;
+}
+.barra-principal__usuario .nav-link:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.barra-principal__usuario .nav-link .fa { font-size: 1.25rem; color: #fff; width: auto; }
+.barra-principal__usuario .dropdown-toggle::after { display: none; }
+.barra-principal__usuario .dropdown-menu { right: 0; left: auto; font-size: .875rem; }
+/* Contador del carrito como globo sobre el ícono */
+.barra-principal #basketcount { position: absolute; top: 0; right: .5rem; }
+.barra-principal #basketcount span {
+  display: inline-block; min-width: 1.125rem; padding: 0 .3rem; border-radius: 999px;
+  background: var(--amarillo); color: var(--gris-noche); font-size: .6875rem; line-height: 1.125rem; font-weight: 700;
+}
+.barra-principal #cartDetails { position: absolute; top: 100%; right: 0; z-index: 20; }
+@media (min-width: 48em) {
+  .barra-principal { flex-wrap: nowrap; align-items: center; padding: var(--e3) var(--e6) var(--e2); }
+  .barra-principal__busqueda { order: 1; flex: 1 1 auto; max-width: 52rem; }
+  .barra-principal__usuario { order: 2; }
+}
+#opac-main .main { background: transparent; border: 0; box-shadow: none; margin-top: var(--e4); padding-top: 0; }
+
+/* ---------- Botones ---------- */
+.btn-primary, #opac-main-search .btn-primary, .mastheadsearch .btn {
+  --bs-btn-bg: var(--guinda); --bs-btn-border-color: var(--guinda);
+  --bs-btn-hover-bg: var(--guinda-oscuro); --bs-btn-hover-border-color: var(--guinda-oscuro);
+  --bs-btn-active-bg: var(--guinda-oscuro); --bs-btn-active-border-color: var(--guinda-oscuro);
+  background-color: var(--guinda); border-color: var(--guinda); color: #fff; font-weight: 600;
+}
+.btn-primary:hover, .btn-primary:focus, .mastheadsearch .btn:hover {
+  background-color: var(--guinda-oscuro); border-color: var(--guinda-oscuro); color: #fff;
+}
+
+/* ---------- Páginas interiores: colores de Koha (azul #006394 / gris #727272) a la paleta ---------- */
+.breadcrumb a, .breadcrumbs a, #breadcrumbs a { color: var(--guinda); }
+#numresults, legend, caption { color: var(--gris-oscuro); }
+#menu li.active a, .btn-link, .dt-paging-button, .view a { color: var(--guinda); }
+#menu li.active a { border-left-color: var(--guinda); }
+#search-facets h2, #search-facets h3, .menu-collapse-toggle { color: var(--guinda-oscuro); }
+.searchresults .title, .results_summary a, #userresults a.title { color: var(--guinda); }
+.hint, .newsfooter, .selections, .table_entries { color: var(--texto-suave); }
+.page-link { --bs-pagination-color: var(--guinda); --bs-pagination-active-bg: var(--guinda); --bs-pagination-active-border-color: var(--guinda); color: var(--guinda); }
+.page-item.active .page-link { background-color: var(--guinda); border-color: var(--guinda); color: #fff; }
+
+/* ---------- Resultados de búsqueda ---------- */
+/* Lista limpia: cada resultado separado por una línea, sin franjas grises alternas */
+.searchresults .table { --bs-table-striped-bg: transparent; --bs-table-bg: transparent; margin: 0; }
+.searchresults .table > tbody > tr > td {
+  background: #fff; box-shadow: none; border: 0; border-bottom: 1px solid var(--borde);
+  padding: var(--e4) var(--e2); vertical-align: top;
+}
+.searchresults .numcol { width: 2rem; color: var(--texto-suave); font-size: .8125rem; }
+.searchresults .selectcol { width: 1.75rem; }
+/* Sin portadas (desactivadas en Koha por la escala del catálogo): Koha deja contenedores vacíos
+   en resultados y ficha; se ocultan para que no quede un hueco. */
+.covercol, .bookcover, #biblio-cover-slider { display: none !important; }
+.searchresults a.title { font-size: 1.0625rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.searchresults a.title:hover { text-decoration: underline; }
+.title_resp_stmt { display: block; font-weight: 400; font-size: .875rem; color: var(--texto-suave); margin-top: .125rem; }
+.searchresults .byAuthor, .searchresults ul.author { font-size: .875rem; }
+.searchresults ul.author { margin-bottom: var(--e1); }
+.searchresults .results_summary, .record .results_summary {
+  display: block; font-size: .8125rem; line-height: 1.5; color: var(--texto-suave); margin: 0;
+}
+.results_summary .label { color: var(--texto-suave); font-weight: 600; }
+.searchresults .results_summary.availability { margin-top: var(--e2); color: var(--texto); }
+.searchresults .results_summary.availability > .label { display: none; }
+/* Disponibilidad como etiqueta de estado: verde = se puede llevar; gris = no */
+.AvailabilityLabel strong {
+  display: inline-block; padding: 0 var(--e2); margin-right: var(--e1); border-radius: 999px;
+  background: #e5f3ea; color: #0b5a2b; font-size: .75rem; font-weight: 700;
+}
+.unavailable .AvailabilityLabel strong { background: #f1ecea; color: var(--gris-oscuro); }
+.CallNumber { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .8125rem; }
+/* Disponibilidad simplificada (js/opac-resultados.js): sin corchetes, signatura separada por un punto */
+.disponibilidad-simple .ItemSummary .LabelCallNumber::before { content: " · "; }
+.disponibilidad-simple .ItemSummary .CallNumber::after { content: ""; }
+.disponibilidad-simple .ItemSummary .LabelCallNumber { color: var(--texto-suave); font-weight: 600; }
+.searchresults .actions-menu { margin-top: var(--e2); }
+.searchresults .actions-menu .btn-link { font-size: .8125rem; padding: .25rem var(--e2) .25rem 0; color: var(--guinda); }
+
+/* Barra de herramientas de resultados */
+#toolbar, .selections-toolbar {
+  background: var(--arena-claro); border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: var(--e2) var(--e3); margin: 0 0 var(--e2); font-size: .875rem;
+}
+#toolbar label { font-size: .8125rem; font-weight: 600; margin-bottom: .125rem; }
+.selections-toolbar .btn-link { font-size: .8125rem; color: var(--guinda); }
+#numresults { font-size: 1.25rem; margin-bottom: var(--e3); color: var(--gris-noche); }
+
+/* Facetas (Refinar su búsqueda) */
+#search-facets {
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio-grande);
+  overflow: hidden; font-size: .875rem;
+}
+#search-facets > h2, #search-facets .menu-collapse-toggle {
+  margin: 0; padding: var(--e3) var(--e4); font-size: .9375rem; text-align: left;
+  background: var(--guinda-claro); color: var(--guinda-oscuro); border-bottom: 1px solid var(--borde);
+}
+#search-facets ul { padding-left: 0; }
+#search-facets > ul > li { padding: var(--e2) var(--e4); border-bottom: 1px solid var(--borde); list-style: none; }
+#search-facets > ul > li:last-child { border-bottom: 0; }
+#search-facets .facet-toggle {
+  font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--gris-oscuro); text-decoration: none;
+}
+#search-facets .facet-collapse ul { margin: var(--e1) 0 0; }
+#search-facets .facet-collapse li { list-style: none; padding: .125rem 0; line-height: 1.35; }
+#search-facets .facet-count { color: var(--texto-suave); font-size: .75rem; }
+
+/* ---------- Ficha del libro ---------- */
+#catalogue_detail_biblio h1.title, .record h1.title {
+  font-size: 1.5rem; line-height: 1.25; margin: var(--e2) 0 var(--e2); color: var(--guinda-oscuro);
+}
+#catalogue_detail_biblio .title_resp_stmt { font-size: 1rem; }
+.record .results_summary { font-size: .875rem; padding: .125rem 0; }
+.nav-tabs { --bs-nav-tabs-border-color: var(--borde); }
+.nav-tabs .nav-link { color: var(--guinda); font-size: .875rem; font-weight: 600; padding: var(--e2) var(--e3); }
+.nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+  color: var(--guinda-oscuro); border-color: var(--borde) var(--borde) #fff; border-top: 3px solid var(--guinda);
+}
+.tab-content { border-color: var(--borde); }
+/* Pestañas en una sola línea que se desliza de lado (patrón móvil): si bajaran a dos líneas, la
+   barra crecería cuando Koha termina de cargar la tabla de existencias y la ficha saltaría (CLS). */
+.nav-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.nav-tabs .nav-item { flex: none; }
+.nav-tabs .nav-link { white-space: nowrap; }
+/* Tabla de existencias */
+#holdingst, .table { font-size: .875rem; }
+#holdingst thead th, .table thead th {
+  background: var(--arena-claro); color: var(--gris-oscuro); font-size: .75rem; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase; border-bottom: 1px solid var(--borde);
+}
+#holdingst td { background: #fff; vertical-align: top; }
+#holdingst .itemtype-image, .searchresults .itemtype-image { display: none; }
+#holdingst .item-status.available, #holdingst td.status .available {
+  display: inline-block; padding: 0 var(--e2); border-radius: 999px;
+  background: #e5f3ea; color: #0b5a2b; font-size: .75rem; font-weight: 700;
+}
+/* Acciones laterales (reservar, imprimir, citar…) */
+#ulactioncontainer {
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio-grande);
+  padding: var(--e2) var(--e4); font-size: .875rem;
+}
+#ulactioncontainer #action li { padding: var(--e1) 0; }
+#ulactioncontainer #action a { font-weight: 600; color: var(--guinda); }
+#ulactioncontainer #action a:hover { color: var(--guinda-oscuro); }
+.view a, #catalogue_detail_biblio .view a { font-size: .8125rem; }
+
+/* ---------- Botones secundarios (Más opciones, Nueva búsqueda, etc.) ---------- */
+.btn-default, .btn-secondary, .btn-outline-secondary {
+  background: #fff; border: 1px solid #b9b0a8; color: var(--guinda); font-weight: 600;
+}
+.btn-default:hover, .btn-secondary:hover, .btn-outline-secondary:hover {
+  background: var(--guinda-claro); border-color: var(--guinda); color: var(--guinda-oscuro);
+}
+/* Íconos antiguos de tipo de material: el texto ya lo dice (menos ruido visual) */
+img.itemtype-image { display: none; }
+
+/* ---------- Avisos de Koha (estados vacíos, mensajes) ---------- */
+.alert-info, .alert-light, .dialog.message {
+  background: var(--arena-claro); border: 1px solid var(--borde); border-left: 4px solid var(--guinda);
+  border-radius: var(--radio); color: var(--texto); font-size: .875rem;
+}
+.alert-warning, .dialog.alert {
+  background: #fff8e1; border: 1px solid #ecd9a0; border-left: 4px solid #b7791f; color: var(--texto);
+}
+
+/* Tabla vacía de Koha ("No tiene nada prestado"): estado vacío centrado, no una celda gris */
+.tab-content .table tr > td:only-child {
+  background: var(--arena-claro); color: var(--texto-suave); text-align: center;
+  padding: var(--e5) var(--e4); border: 1px dashed var(--borde); font-size: .875rem;
+}
+
+/* ---------- Página de inicio de sesión: tarjeta centrada, botón ancho ---------- */
+#opac-login-page #opac-auth {
+  max-width: 26rem; margin: var(--e5) auto; background: #fff; border: 1px solid var(--borde);
+  border-top: 3px solid var(--guinda); border-radius: var(--radio-grande); padding: var(--e5); box-shadow: var(--sombra);
+}
+#opac-login-page #opac-auth h1, #opac-login-page #opac-auth legend { font-size: 1.375rem; margin-bottom: var(--e3); }
+#opac-login-page #opac-auth .form-control { min-height: 2.75rem; }
+#opac-login-page #opac-auth .btn-primary { width: 100%; min-height: 2.75rem; margin-top: var(--e3); }
+#opac-login-page #nologininstructions {
+  margin-top: var(--e4); padding-top: var(--e3); border-top: 1px solid var(--borde); font-size: .8125rem; color: var(--texto-suave);
+}
+#opac-login-page #nologininstructions h2, #opac-login-page #nologininstructions h3 {
+  font-size: .875rem; margin: var(--e3) 0 var(--e1); color: var(--gris-oscuro);
+}
+
+/* ---------- Página "La biblioteca" (bloque OpacLibraryInfo) ---------- */
+.info-sede { display: grid; gap: var(--e5); grid-template-columns: 1fr; margin: var(--e4) 0; max-width: 56rem; }
+.info-sede__titulo { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--guinda); margin: 0 0 var(--e2); }
+.info-sede__horario { margin: 0; font-size: .9375rem; }
+.info-sede__horario > div { display: flex; justify-content: space-between; gap: var(--e4); padding: var(--e1) 0; border-bottom: 1px solid var(--borde); }
+.info-sede__horario dt { font-weight: 400; }
+.info-sede__horario dd { margin: 0; font-weight: 600; }
+.info-sede__lista { list-style: none; margin: 0; padding: 0; font-size: .9375rem; }
+.info-sede__lista li { padding: var(--e1) 0; }
+.info-sede p { margin: 0 0 var(--e3); font-size: .9375rem; }
+@media (min-width: 48em) { .info-sede { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Mi cuenta: menú lateral ---------- */
+#menu, #usermenu {
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio-grande); overflow: hidden;
+}
+#menu ul, #usermenu ul { list-style: none; margin: 0; padding: 0; }
+#menu li, #usermenu li { border: 0; border-bottom: 1px solid var(--borde); margin: 0; }
+#menu li:last-child, #usermenu li:last-child { border-bottom: 0; }
+#menu li a, #usermenu li a {
+  display: block; background: #fff; border: 0; border-left: 3px solid transparent; border-radius: 0;
+  padding: var(--e2) var(--e3); color: var(--texto); font-size: .875rem; font-weight: 600; text-decoration: none;
+}
+#menu li a:hover, #usermenu li a:hover { background: var(--guinda-claro); color: var(--guinda-oscuro); }
+#menu li.active a, #usermenu li.active a {
+  background: var(--guinda-claro); color: var(--guinda-oscuro); border-left-color: var(--guinda);
+}
+#userdetails h1, .usersummary h1, .maincontent > h1 { font-size: 1.5rem; margin-bottom: var(--e2); }
+
+/* ---------- Búsqueda avanzada ---------- */
+#advsearches .nav-tabs, #booleansearch legend, #advsearch legend { font-size: 1rem; }
+#advsearch fieldset, .advsearch fieldset, #advsearch .advanced-search-terms {
+  border-color: var(--borde); border-radius: var(--radio-grande);
+}
+.advsearch .form-select, .advsearch .form-control, #advsearch .form-select, #advsearch .form-control { min-height: 2.5rem; }
+#advsearches .tab-content label { font-size: .875rem; }
+
+/* ---------- Accesibilidad (hallazgos de axe-core) ---------- */
+/* Enlaces dentro de texto: además del color, subrayado (WCAG 1.4.1) */
+.results_summary a, .datos-contacto a, .tarjeta-lateral p a, .record .results_summary a {
+  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px;
+}
+/* Acciones deshabilitadas hasta seleccionar resultados: legibles (antes gris claro con opacidad) */
+.selections-toolbar .btn.disabled, .selections-toolbar .btn:disabled,
+.selections-toolbar .disabled .btn, .selections-toolbar a.disabled {
+  opacity: 1; color: var(--texto-suave) !important;
+}
+/* Navegación anterior/siguiente en la ficha: textos inactivos con contraste suficiente */
+.left_results span, .right_results span, .nav_results span { color: var(--texto-suave) !important; opacity: 1; }
+
+/* Tamaño de objetivo (WCAG 2.2, 2.5.8): enlaces sueltos y casillas de al menos 24 px de alto */
+.datos-contacto a, .tarjeta-lateral > a, .breadcrumb a, #breadcrumbs a,
+.searchresults .author a {
+  display: inline-block; padding-top: .25rem; padding-bottom: .25rem; line-height: 1.2;
+}
+/* Enlaces bajo el buscador: 32 px de alto y separación entre ellos */
+.barra-principal__enlaces { gap: 0 var(--e3); }
+.barra-principal__enlaces a, .barra-principal__enlaces .nav-link {
+  display: inline-flex; align-items: center; min-height: 2rem; padding: .375rem .25rem; line-height: 1.2;
+}
+input[type="checkbox"], input[type="radio"] {
+  width: 1.25rem; height: 1.25rem; vertical-align: middle; accent-color: var(--guinda); cursor: pointer;
+}
+
+/* ---------- Panel de acceso ---------- */
+#login {
+  background: #fff; border: 1px solid var(--borde); border-top: 3px solid var(--guinda);
+  border-radius: var(--radio-grande); padding: var(--e4); box-shadow: var(--sombra); max-width: none;
+  font-size: .875rem;
+}
+#login .local-login { border: 0; padding: 0; background: transparent; }
+#login legend, #login h2, #login h3 { color: var(--guinda-oscuro); font-size: 1rem; font-weight: 700; margin-bottom: var(--e3); }
+#login label { margin-bottom: var(--e1); }
+#login .form-control { min-height: 2.5rem; margin-bottom: var(--e2); }
+#login .btn-primary { width: 100%; min-height: 2.75rem; padding: var(--e2) var(--e4); }
+
+/* ---------- Portada (bloque OpacMainUserBlock) ---------- */
+.inicio-opac { color: var(--texto); font-size: .9375rem; line-height: 1.5; margin-bottom: var(--e5); container-type: inline-size; container-name: portada; }
+.inicio-opac * { box-sizing: border-box; }
+.inicio-opac h2, .inicio-opac h3 { margin-top: 0; }
+.inicio-opac ul { list-style: none; margin: 0; padding: 0; }
+
+/* Introducción corta (el buscador está en la cabecera): título, una línea y el horario */
+.portada {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e2) var(--e5);
+  background: var(--arena-claro); border: 1px solid var(--borde); border-left: 4px solid var(--guinda);
+  border-radius: var(--radio-grande); padding: var(--e4);
+}
+.portada h1 { font-size: 1.375rem; line-height: 1.2; margin: 0 0 var(--e1); color: var(--guinda-oscuro); }
+.portada__texto { margin: 0; color: var(--texto-suave); font-size: .875rem; max-width: 36rem; }
+.portada__horario {
+  margin: 0; font-size: .8125rem; color: var(--texto); max-width: 100%;
+  background: #fff; border: 1px solid var(--borde); border-radius: 999px; padding: var(--e1) var(--e3);
+}
+.portada__horario .fa { color: var(--guinda); margin-right: var(--e1); }
+.portada__horario strong { font-weight: 600; }
+
+/* Secciones: mismo espaciado entre todas */
+.bloque { margin-top: var(--e5); }
+.titulo-seccion {
+  display: flex; align-items: center; gap: var(--e3);
+  font-size: 1.0625rem; line-height: 1.3; margin: 0 0 var(--e3); color: var(--gris-noche);
+}
+.titulo-seccion::after { content: ""; flex: 1; height: 1px; background: var(--borde); }
+
+/* Novedades: tarjetas de texto (sin portadas). Alto fijo, igual al de las tarjetas de carga, para
+   que la página no salte cuando llegan los datos (CLS). Se pulsan: borde, flecha y hover. */
+.novedades__lista { display: grid; gap: var(--e2); grid-template-columns: 1fr; }
+.inicio-opac .novedad, .novedad--esqueleto {
+  position: relative; display: flex; align-items: center; gap: var(--e3); height: 4.25rem;
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio-grande);
+  padding: var(--e2) 2rem var(--e2) var(--e3);
+}
+.inicio-opac .novedad { color: var(--texto); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.inicio-opac .novedad::after {
+  content: "›"; position: absolute; right: var(--e3); top: 50%; transform: translateY(-50%);
+  font-size: 1.25rem; line-height: 1; color: var(--guinda);
+}
+.inicio-opac .novedad:hover { border-color: var(--guinda); box-shadow: var(--sombra); color: var(--texto); }
+.novedad__icono {
+  flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
+  border-radius: var(--radio); background: var(--guinda-claro); color: var(--guinda); font-size: 1rem;
+}
+.novedad__texto { min-width: 0; display: flex; flex-direction: column; gap: .125rem; }
+.novedad__titulo {
+  font-weight: 700; font-size: .875rem; line-height: 1.3; color: var(--guinda-oscuro);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.inicio-opac .novedad:hover .novedad__titulo { text-decoration: underline; }
+.novedad__autor { font-size: .8125rem; color: var(--texto-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.novedad--esqueleto { border-color: #efe9e3; background: #faf7f4; }
+
+/* Servicios: informativos (no se pulsan), por eso van en un solo panel sin hover */
+.servicios__lista {
+  display: grid; grid-template-columns: 1fr;
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio-grande);
+}
+.servicio { display: flex; gap: var(--e3); align-items: flex-start; padding: var(--e3) var(--e4); }
+.servicio + .servicio { border-top: 1px solid var(--borde); }
+.servicio__icono {
+  flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
+  border-radius: var(--radio); background: var(--guinda-claro); color: var(--guinda); font-size: 1rem;
+}
+.servicio h3 { font-size: .9375rem; margin: 0 0 .125rem; color: var(--guinda-oscuro); }
+.servicio p { margin: 0; font-size: .875rem; color: var(--texto-suave); }
+
+/* Accesos rápidos: se pulsan, por eso son tarjetas con borde, flecha y hover */
+.accesos__lista { display: grid; gap: var(--e2); grid-template-columns: 1fr; }
+.inicio-opac .acceso {
+  position: relative; display: flex; align-items: center; gap: var(--e3); height: 100%;
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio-grande);
+  padding: var(--e3) 2rem var(--e3) var(--e3); color: var(--texto); font-weight: 400; text-decoration: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.inicio-opac .acceso::after {
+  content: "›"; position: absolute; right: var(--e3); top: 50%; transform: translateY(-50%);
+  font-size: 1.25rem; line-height: 1; color: var(--guinda);
+}
+.inicio-opac .acceso:hover { border-color: var(--guinda); box-shadow: var(--sombra); color: var(--texto); }
+.acceso__icono {
+  flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
+  border-radius: var(--radio); background: var(--guinda-claro); color: var(--guinda); font-size: 1rem;
+}
+.acceso__titulo { display: block; font-weight: 700; font-size: .9375rem; color: var(--guinda-oscuro); }
+.acceso__texto { display: block; color: var(--texto-suave); font-size: .8125rem; line-height: 1.35; }
+
+/* Avisos */
+.avisos__lista { display: grid; gap: var(--e2); grid-template-columns: 1fr; }
+.aviso {
+  background: #fff; border: 1px solid var(--borde); border-left: 3px solid var(--arena-oscuro);
+  border-radius: var(--radio); padding: var(--e3) var(--e4);
+}
+.aviso--importante { border-left-color: var(--guinda); background: var(--guinda-claro); }
+.aviso__etiqueta {
+  display: inline-block; margin-bottom: var(--e1); padding: 0 var(--e2); border-radius: 999px;
+  background: var(--arena-claro); color: var(--arena-oscuro); font-size: .75rem; font-weight: 700;
+}
+.aviso--importante .aviso__etiqueta { background: #fff; color: var(--guinda); }
+.aviso h3 { font-size: .9375rem; margin: 0 0 .125rem; color: var(--guinda-oscuro); }
+.aviso p { margin: 0; font-size: .875rem; }
+.inicio-opac .aviso a { font-weight: 600; }
+
+/* ---------- Columna lateral (bloque OpacNavRight) ---------- */
+#opac-main .col-lg-3 .default_item { margin-top: var(--e3); }
+.tarjeta-lateral {
+  background: #fff; border: 1px solid var(--borde); border-radius: var(--radio-grande);
+  padding: var(--e4); margin-top: var(--e3); font-size: .875rem;
+}
+.tarjeta-lateral .antetitulo { display: none; }
+.tarjeta-lateral h2 { font-size: 1rem; margin: 0 0 var(--e2); color: var(--guinda-oscuro); }
+.tarjeta-lateral p { margin: 0 0 var(--e2); }
+.datos-contacto { list-style: none; margin: 0; padding: 0; }
+.datos-contacto li { display: flex; gap: var(--e2); padding: var(--e2) 0; border-top: 1px solid var(--borde); line-height: 1.45; }
+.datos-contacto li:first-child { border-top: 0; padding-top: 0; }
+.datos-contacto .fa { color: var(--guinda); width: 1rem; margin-top: .2rem; text-align: center; }
+.tarjeta-lateral--ayuda { background: var(--arena-claro); }
+.tarjeta-lateral--ayuda a { font-weight: 700; }
+
+/* ---------- Pie institucional (bloque opaccredits) ---------- */
+#wrapper > :has(.pie), :has(> .row > .col > .default_item .pie) { padding: 0; max-width: none; }
+/* El pie ocupa todo el ancho, como la barra de idiomas: compensa el margen interno de #wrapper en Koha
+   (40 px desde 768 px de ancho; 0 en tabletas angostas y teléfonos). */
+#wrapper > .container-fluid:has(.pie) { width: auto; margin-left: -40px; margin-right: -40px; }
+#wrapper > .container-fluid:has(.pie) > .row { margin-left: 0; margin-right: 0; }
+#wrapper > .container-fluid:has(.pie) > .row > .col { padding-left: 0; padding-right: 0; }
+@media (max-width: 767px) { #wrapper > .container-fluid:has(.pie) { margin-left: 0; margin-right: 0; } }
+:has(> .default_item .pie) { padding: 0; }
+.pie { background: var(--gris-noche); color: #fff; border-top: 4px solid var(--guinda); margin-top: var(--e6); font-size: .875rem; line-height: 1.5; }
+.pie__titulo { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--arena); margin: 0 0 var(--e2); }
+.pie a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .4); }
+.pie a:hover { color: #fff; text-decoration-color: #fff; }
+.pie a:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.pie__equipo {
+  display: flex; gap: var(--e3); align-items: flex-start;
+  padding: var(--e4);
+}
+/* El escudo del Tec tiene contorno negro: va sobre un círculo blanco para que se vea en el pie oscuro */
+.pie__equipo img { flex: none; width: 2.25rem; height: 2.25rem; padding: 2px; background: #fff; border-radius: 50%; }
+.pie__equipo-cuerpo { flex: 1; min-width: 0; }
+.pie__equipo .pie__titulo { line-height: 2.25rem; margin: 0 0 var(--e1); }
+/* Integrantes: nombre arriba y sus datos debajo (proximidad de Gestalt); 1, 2 o 4 columnas */
+.pie__integrantes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e3) var(--e4); grid-template-columns: 1fr; font-size: .8125rem; }
+.pie__integrantes li { padding: 0; min-width: 0; }
+.pie__nombre { display: block; color: #fff; font-weight: 600; margin-bottom: .125rem; }
+.pie .pie__integrantes a {
+  display: flex; align-items: center; gap: var(--e2); min-height: 1.5rem;
+  color: #cfc8c2; text-decoration: none; overflow-wrap: anywhere;
+}
+.pie .pie__integrantes a:hover { color: #fff; text-decoration: underline; }
+.pie__integrantes .fa { flex: none; width: .875rem; text-align: center; color: var(--arena); font-size: .75rem; }
+
+/* Barra de idiomas / "Provisto por Koha" */
+#changelanguage, #changelanguage.bg-light { background: var(--gris-noche) !important; color: #fff; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .8125rem; }
+#changelanguage a, #changelanguage .navbar-text, #changelanguage .nav-link, #changelanguage .fa { color: #e9e4df !important; }
+
+/* ---------- Teléfonos angostos: los cuatro logos siguen en una sola fila ---------- */
+@media (max-width: 25em) {
+  .cabecera-marca__logos { --alto: 1.3rem; --sep: .625rem; padding: var(--e2); }
+}
+@media (max-width: 30em) {
+  /* Selector más angosto para que el texto de ayuda del buscador quepa completo */
+  .cabecera-js #masthead_search { width: 5.75rem; padding-left: .5rem; font-size: .8125rem; }
+  .cabecera-js #translControl1 { font-size: .9375rem; padding-left: .5rem; }
+}
+
+/* ---------- Pantallas medianas y grandes ---------- */
+@media (min-width: 36em) {
+  /* Dos integrantes por fila en cuanto caben sus correos (celular en horizontal y tabletas) */
+  .pie__integrantes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cabecera-marca__logos { --alto: 1.75rem; --sep: 1.25rem; justify-content: space-between; }
+}
+@media (min-width: 48em) {
+  /* Los logos ocupan todo el ancho: space-between reparte el sobrante en partes iguales,
+     así cada separador queda a la mitad entre dos logos. --sep es el mínimo. */
+  .cabecera-marca__logos { --alto: 2.25rem; padding: var(--e3) var(--e6); }
+  #opac-main-search { padding: var(--e3) var(--e6); }
+  #moresearches { padding: 0 var(--e6); }
+  .pie__equipo { padding: var(--e4) var(--e6); }
+}
+
+@media (min-width: 64em) {
+  .cabecera-marca__logos { --alto: 2.75rem; --sep: 2.25rem; }
+  .pie__integrantes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- La portada se adapta al ancho de su columna (no al de la pantalla) ---------- */
+@container portada (min-width: 26rem) {
+  .accesos__lista { grid-template-columns: repeat(2, 1fr); }
+}
+@container portada (min-width: 34rem) {
+  .novedades__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container portada (min-width: 52rem) {
+  .novedades__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container portada (min-width: 34rem) {
+  .portada { padding: var(--e4) var(--e5); }
+  .accesos__lista, .avisos__lista { grid-template-columns: repeat(2, 1fr); }
+}
+@container portada (min-width: 44rem) {
+  .servicios__lista { grid-template-columns: repeat(3, 1fr); }
+  .servicio + .servicio { border-top: 0; border-left: 1px solid var(--borde); }
+}
+@container portada (min-width: 56rem) {
+  .accesos__lista { grid-template-columns: repeat(4, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
